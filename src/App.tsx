@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { PRODUCTS_DATA, STUDENT_INFO } from './data/products';
-import { Product, CartItemType } from './types/product';
+import { PRODUCTS_DATA } from './data/products';
+import type { Product, CartItemType } from './types/product';
+import { CoverPage } from './components/CoverPage';
 import { Navbar } from './components/Navbar';
 import { FilterBar } from './components/FilterBar';
 import { ProductList } from './components/ProductList';
@@ -36,6 +37,7 @@ const LIFESTYLE_PILLARS = [
 ];
 
 export function App() {
+  const [hasEntered, setHasEntered] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [sortBy, setSortBy] = useState('default');
@@ -122,6 +124,17 @@ export function App() {
     setShowOnlyFavorites(false);
   };
 
+  if (!hasEntered) {
+    return (
+      <CoverPage
+        onEnter={() => {
+          setHasEntered(true);
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }}
+      />
+    );
+  }
+
   const filteredProducts = PRODUCTS_DATA.filter((product) => {
     const matchesSearch = product.name
       .toLowerCase()
@@ -152,16 +165,14 @@ export function App() {
         onToggleFavorites={() => setShowOnlyFavorites((prev) => !prev)}
         onOpenCart={() => setIsCartOpen(true)}
         onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onBackToCover={() => setHasEntered(false)}
       />
 
       <main className="page-container">
-        {/* Hero Banner gaya Aero Step */}
         <section className="hero-banner">
           <div className="hero-copy">
             <span className="hero-kicker">ARHANOVA • LIFESTYLE COLLECTION</span>
-            <h1>
-              GAYA &amp; AROMA UNTUK RITME HARIAN ANDA
-            </h1>
+            <h1>GAYA &amp; AROMA UNTUK RITME HARIAN ANDA</h1>
             <p>
               Kurasi parfum berkarakter, baju, celana, dan sepatu pilihan dengan
               nuansa tenang dan modern.
@@ -204,7 +215,6 @@ export function App() {
           </div>
         </section>
 
-        {/* 4 Pilar Kategori bergaya kartu blok Aero Step */}
         <section className="pillar-grid">
           {LIFESTYLE_PILLARS.map((pillar) => (
             <button
@@ -226,7 +236,6 @@ export function App() {
           ))}
         </section>
 
-        {/* Katalog Utama */}
         <section ref={catalogSectionRef} className="catalog-section">
           <div className="catalog-header">
             <div>
@@ -263,18 +272,8 @@ export function App() {
         <div className="footer-inner">
           <div>
             <strong>Arhanova</strong>
-            <p>
-              {STUDENT_INFO.name} • NIM {STUDENT_INFO.nim} ({STUDENT_INFO.className})
-            </p>
+            <p>Lifestyle &amp; Scent Collection</p>
           </div>
-          <a
-            href={STUDENT_INFO.portfolioUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="portfolio-link"
-          >
-            Website Pribadi: {STUDENT_INFO.portfolioUrl} ↗
-          </a>
         </div>
       </footer>
 

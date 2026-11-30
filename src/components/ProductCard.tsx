@@ -1,4 +1,4 @@
-import { Product } from '../types/product';
+import type { Product } from '../types/product';
 import { formatRupiah } from '../data/products';
 import { Badge } from './Badge';
 

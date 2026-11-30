@@ -1,5 +1,3 @@
-import { STUDENT_INFO } from '../data/products';
-
 interface NavbarProps {
   cartCount: number;
   favoriteCount: number;
@@ -9,6 +7,7 @@ interface NavbarProps {
   onToggleFavorites: () => void;
   onOpenCart: () => void;
   onGoHome: () => void;
+  onBackToCover?: () => void;
 }
 
 const NAV_ITEMS = ['Semua', 'Parfum', 'Baju', 'Celana', 'Sepatu'];
@@ -22,11 +21,12 @@ export function Navbar({
   onToggleFavorites,
   onOpenCart,
   onGoHome,
+  onBackToCover,
 }: NavbarProps) {
   return (
     <header className="navbar">
       <div className="navbar-left">
-        <button className="brand-logo" onClick={onGoHome}>
+        <button type="button" className="brand-logo" onClick={onGoHome}>
           Arhanova
         </button>
 
@@ -34,6 +34,7 @@ export function Navbar({
           {NAV_ITEMS.map((item) => (
             <button
               key={item}
+              type="button"
               className={`nav-link ${selectedCategory === item && !showOnlyFavorites ? 'active' : ''}`}
               onClick={() => {
                 onSelectCategory(item);
@@ -46,14 +47,20 @@ export function Navbar({
         </nav>
       </div>
 
-      <div className="student-pill">
-        <span>{STUDENT_INFO.name}</span>
-        <span>•</span>
-        <span>{STUDENT_INFO.nim}</span>
-      </div>
-
       <div className="navbar-actions">
+        {onBackToCover && (
+          <button
+            type="button"
+            className="icon-action"
+            onClick={onBackToCover}
+            title="Halaman Pembuka"
+          >
+            <span>Pembuka</span>
+          </button>
+        )}
+
         <button
+          type="button"
           className={`icon-action ${showOnlyFavorites ? 'active' : ''}`}
           onClick={onToggleFavorites}
           title="Filter Favorit"
@@ -63,6 +70,7 @@ export function Navbar({
         </button>
 
         <button
+          type="button"
           className="icon-action cart-action"
           onClick={onOpenCart}
           title="Buka Keranjang"

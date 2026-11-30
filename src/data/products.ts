@@ -1,11 +1,4 @@
-import { Product } from '../types/product';
-
-export const STUDENT_INFO = {
-  name: 'Farhan Fajar Mutaqien',
-  nim: '1247050117',
-  className: 'Informatika B',
-  portfolioUrl: 'https://farhance.my.id',
-};
+import type { Product } from '../types/product';
 
 export const PRODUCTS_DATA: Product[] = [
   {

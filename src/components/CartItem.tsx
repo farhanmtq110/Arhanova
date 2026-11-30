@@ -1,4 +1,4 @@
-import { CartItemType } from '../types/product';
+import type { CartItemType } from '../types/product';
 import { formatRupiah } from '../data/products';
 
 interface CartItemProps {
