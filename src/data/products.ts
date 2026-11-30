@@ -1,0 +1,187 @@
+import { Product } from '../types/product';
+
+export const STUDENT_INFO = {
+  name: 'Farhan Fajar Mutaqien',
+  nim: '1247050117',
+  className: 'Informatika B',
+  portfolioUrl: 'https://farhance.my.id',
+};
+
+export const PRODUCTS_DATA: Product[] = [
+  {
+    id: 1,
+    name: 'Arhanova Nocturne EDP 50ml',
+    category: 'Parfum',
+    price: 385000,
+    originalPrice: 450000,
+    stock: 9,
+    isNew: true,
+    isTopPick: true,
+    tagLabel: 'NEW',
+    emoji: '🧴',
+    surfaceTint: 'linear-gradient(160deg, #E4E6EE 0%, #cfd5e3 100%)',
+    colors: ['#4D5130', '#7288A7', '#21221F'],
+    sizes: ['30ml', '50ml', '100ml'],
+    description:
+      'Aroma woody aromatic dengan perpaduan bergamot, cedarwood, dan amber yang tahan lama untuk aktivitas siang hingga malam.',
+    specs: [
+      'Konsentrasi: Eau de Parfum (EDP)',
+      'Top Notes: Bergamot & Cardamom',
+      'Base Notes: Cedarwood, Amber, Musk',
+      'Ketahanan: 8 - 10 Jam',
+    ],
+  },
+  {
+    id: 2,
+    name: 'Heavyweight Boxy Tee - Olive',
+    category: 'Baju',
+    price: 189000,
+    stock: 14,
+    isTopPick: true,
+    tagLabel: 'POPULAR',
+    emoji: '👕',
+    surfaceTint: 'linear-gradient(160deg, #E4E6EE 0%, #dcdad2 100%)',
+    colors: ['#4D5130', '#A49A8E', '#21221F', '#7288A7'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    description:
+      'Kaos potongan boxy berbahan katun combed heavyweight yang jatuh rapi, adem, dan pas untuk padu-padan harian.',
+    specs: [
+      'Material: 100% Cotton Combed 235gsm',
+      'Cutting: Relaxed Boxy Fit',
+      'Kerah: Rib Tebal 2.5cm',
+      'Perawatan: Cuci dingin, setrika suhu rendah',
+    ],
+  },
+  {
+    id: 3,
+    name: 'Relaxed Pleated Trousers',
+    category: 'Celana',
+    price: 329000,
+    originalPrice: 379000,
+    stock: 6,
+    isNew: true,
+    isTopPick: true,
+    tagLabel: 'NEW',
+    emoji: '👖',
+    surfaceTint: 'linear-gradient(160deg, #E4E6EE 0%, #d8d3ca 100%)',
+    colors: ['#A49A8E', '#21221F', '#4D5130'],
+    sizes: ['29', '30', '32', '34'],
+    description:
+      'Celana potongan wide-leg dengan lipit depan rapi untuk siluet clean dan nyaman dipakai sepanjang hari.',
+    specs: [
+      'Material: Semi-Wool & Viscose Blend',
+      'Siluet: Relaxed Wide-Leg',
+      'Pinggang: Karet Belakang + Belt Loops',
+      'Detail: 2 saku samping & 2 saku belakang',
+    ],
+  },
+  {
+    id: 4,
+    name: 'Arhanova Court Sneakers',
+    category: 'Sepatu',
+    price: 649000,
+    stock: 0,
+    isTopPick: true,
+    tagLabel: 'HABIS',
+    emoji: '👟',
+    surfaceTint: 'linear-gradient(160deg, #E4E6EE 0%, #c8d2e0 100%)',
+    colors: ['#E4E6EE', '#7288A7', '#21221F'],
+    sizes: ['40', '41', '42', '43', '44'],
+    description:
+      'Sneakers low-profile dengan bantalan empuk dan sol karet fleksibel untuk ritme gerak harian di perkotaan.',
+    specs: [
+      'Upper: Premium Microfiber Leather',
+      'Insole: Cushion Foam Empuk',
+      'Outsole: Rubber Cup Sole Anti-Slip',
+      'Gaya: Urban Lifestyle & Daily Wear',
+    ],
+  },
+  {
+    id: 5,
+    name: 'Starset Iris & Santal Extrait',
+    category: 'Parfum',
+    price: 295000,
+    stock: 11,
+    isNew: true,
+    isTopPick: true,
+    emoji: '✨',
+    surfaceTint: 'linear-gradient(160deg, #E4E6EE 0%, #c6d1e3 100%)',
+    colors: ['#7288A7', '#21221F', '#A49A8E'],
+    sizes: ['30ml', '50ml'],
+    description:
+      'Wewangian lembut bernuansa powdery iris, kayu cendana, dan sentuhan hangat yang berkarakter tenang.',
+    specs: [
+      'Konsentrasi: Extrait de Parfum',
+      'Notes: Iris, Sandalwood, Tonka Bean',
+      'Karakter: Clean, Soft & Warm',
+      'Botol: Kaca tebal dengan atomizer halus',
+    ],
+  },
+  {
+    id: 6,
+    name: 'Linen Utility Overshirt',
+    category: 'Baju',
+    price: 275000,
+    originalPrice: 320000,
+    stock: 7,
+    emoji: '🧥',
+    surfaceTint: 'linear-gradient(160deg, #E4E6EE 0%, #cfd4c7 100%)',
+    colors: ['#4D5130', '#A49A8E', '#7288A7'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    description:
+      'Kemeja luaran berbahan katun-linen ringan yang bisa berfungsi sebagai outer maupun atasan kasual.',
+    specs: [
+      'Material: Cotton Linen Blend',
+      'Detail: Saku dada fungsional',
+      'Kancing: Matte Resin Buttons',
+      'Cutting: Straight Relaxed Fit',
+    ],
+  },
+  {
+    id: 7,
+    name: 'Selvedge Straight Denim',
+    category: 'Celana',
+    price: 459000,
+    stock: 5,
+    emoji: '👖',
+    surfaceTint: 'linear-gradient(160deg, #E4E6EE 0%, #bcc6d6 100%)',
+    colors: ['#7288A7', '#21221F', '#4D5130'],
+    sizes: ['30', '31', '32', '34'],
+    description:
+      'Celana denim potongan lurus klasik dengan konstruksi jahitan kuat untuk pemakaian jangka panjang.',
+    specs: [
+      'Material: 13.5oz Rigid Cotton Denim',
+      'Cutting: Classic Straight Fit',
+      'Hardware: YKK Zipper & Rivets',
+      'Warna: Slate Indigo & Lead',
+    ],
+  },
+  {
+    id: 8,
+    name: 'Brushed Suede Loafers',
+    category: 'Sepatu',
+    price: 589000,
+    originalPrice: 675000,
+    stock: 4,
+    emoji: '👞',
+    surfaceTint: 'linear-gradient(160deg, #E4E6EE 0%, #d6cfc4 100%)',
+    colors: ['#A49A8E', '#4D5130', '#21221F'],
+    sizes: ['40', '41', '42', '43'],
+    description:
+      'Sepatu loafers berbahan suede halus dengan sol ringan, pas untuk tampilan rapi santai tanpa terasa kaku.',
+    specs: [
+      'Upper: Soft Brushed Suede',
+      'Lining: Breathable Mesh',
+      'Outsole: Lightweight Rubber',
+      'Penggunaan: Smart Casual & Daily',
+    ],
+  },
+];
+
+export const formatRupiah = (amount: number): string => {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+  }).format(amount);
+};
