@@ -7,27 +7,25 @@ interface FilterBarProps {
   onSortChange: (sort: string) => void;
 }
 
-const CATEGORIES = ['Semua', 'Parfum', 'Baju', 'Celana', 'Sepatu'];
-
 export function FilterBar({
   searchQuery,
-  selectedCategory,
   sortBy,
   onSearchChange,
-  onCategoryChange,
   onSortChange,
 }: FilterBarProps) {
   return (
-    <section className="filter-bar">
+    <div className="filter-bar">
       <div className="search-box">
         <input
           type="text"
-          placeholder="Cari parfum, baju, celana, atau sepatu di Arhanova..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
+          placeholder="Cari parfum, baju, celana, atau sepatu di Arhanova..."
+          aria-label="Cari produk di Arhanova"
         />
         {searchQuery && (
           <button
+            type="button"
             className="clear-search"
             onClick={() => onSearchChange('')}
             aria-label="Hapus pencarian"
@@ -37,26 +35,18 @@ export function FilterBar({
         )}
       </div>
 
-      <div className="category-pills">
-        {CATEGORIES.map((category) => (
-          <button
-            key={category}
-            className={`pill ${selectedCategory === category ? 'active' : ''}`}
-            onClick={() => onCategoryChange(category)}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
-
       <div className="sort-box">
-        <select value={sortBy} onChange={(e) => onSortChange(e.target.value)}>
+        <select
+          value={sortBy}
+          onChange={(e) => onSortChange(e.target.value)}
+          aria-label="Urutkan produk"
+        >
           <option value="default">Urutkan: Pilihan</option>
-          <option value="price-asc">Harga: Terendah - Tertinggi</option>
-          <option value="price-desc">Harga: Tertinggi - Terendah</option>
+          <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+          <option value="price-desc">Harga: Tertinggi ke Terendah</option>
           <option value="name-asc">Nama: A - Z</option>
         </select>
       </div>
-    </section>
+    </div>
   );
 }

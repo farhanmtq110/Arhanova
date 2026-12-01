@@ -26,23 +26,21 @@ export function Navbar({
   return (
     <header className="navbar">
       <div className="navbar-left">
-        <div className="navbar-brand-group">
-          <button type="button" className="brand-logo" onClick={onGoHome}>
-            Arhanova
+        {onBackToCover && (
+          <button
+            type="button"
+            className="back-cover-icon-btn"
+            onClick={onBackToCover}
+            title="Kembali ke Halaman Pembuka"
+            aria-label="Kembali ke Halaman Pembuka"
+          >
+            ←
           </button>
+        )}
 
-          {onBackToCover && (
-            <button
-              type="button"
-              className="back-cover-icon-btn"
-              onClick={onBackToCover}
-              title="Kembali ke Halaman Pembuka"
-              aria-label="Kembali ke Halaman Pembuka"
-            >
-              ←
-            </button>
-          )}
-        </div>
+        <button type="button" className="brand-logo" onClick={onGoHome}>
+          Arhanova
+        </button>
 
         <nav className="nav-links" aria-label="Kategori Utama">
           {NAV_ITEMS.map((item) => (

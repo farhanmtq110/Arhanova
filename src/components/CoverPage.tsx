@@ -9,12 +9,6 @@ export function CoverPage({ onEnter }: CoverPageProps) {
       <div className="cover-left-gradient" aria-hidden="true" />
 
       <div className="cover-content-layer">
-        <header className="cover-topbar">
-          <div className="cover-brand">
-            <span>Arhanova</span>
-          </div>
-        </header>
-
         <div className="cover-main">
           <div className="cover-left">
             <div className="cover-eyebrow">
@@ -62,7 +56,7 @@ export function CoverPage({ onEnter }: CoverPageProps) {
         <footer className="cover-footer">
           <div className="cover-eyebrow">
             <span className="eyebrow-line" />
-            <span>ARHANOVA • LIFESTYLE &amp; SCENT</span>
+            <span>FARHAN - 1247050117</span>
           </div>
         </footer>
       </div>
