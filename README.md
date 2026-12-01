@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# Arhanova — Katalog & E-Commerce Lifestyle
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplikasi web katalog interaktif untuk brand **Arhanova** yang dibangun menggunakan **React**, **TypeScript**, dan **Vite**, menampilkan koleksi parfum, baju, celana, dan sepatu dengan variasi warna/aroma, pergantian foto dinamis, *expandable description*, favorit, dan keranjang belanja.
 
-Currently, two official plugins are available:
+## Fitur Utama
+- **Katalog Produk 1–8**: Mencakup kategori Parfum, Baju, Celana, dan Sepatu dengan status stok, harga, diskon, dan penanda produk baru.
+- **Varian & Pergantian Visual Dinamis**: Setiap produk dengan varian mendukung pemilihan warna/aroma beserta pembaruan gambar dan catatan detail terkait.
+- **Detail Modal Interaktif**: Menampilkan spesifikasi produk, pemilihan ukuran/varian, tombol favorit, tambah ke keranjang, serta toggle **Lihat lebih banyak ↓** / **Lihat lebih sedikit ↑** pada deskripsi.
+- **Pencarian, Filter & Keranjang Belanja**: Mendukung penyaringan kategori, pencarian produk, pengurutan, pengelolaan jumlah item di keranjang, dan penghitungan total harga (IDR).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Struktur Proyek (Ringkas)
+- `public/`: Aset gambar produk dan *cover* (`parfum*.jpeg`, `boxy*.jpeg`, `trousers*.jpeg`, `sneakers*.jpeg`, `knit*.jpeg`, `kemeja*.jpeg`, `denim*.jpeg`, `loafers*.jpeg`, dll.).
+- `src/data/products.ts`: Data produk lengkap (ID 1–8), varian, stok, harga, dan spesifikasi.
+- `src/components/`: Komponen UI seperti `CoverPage`, `Navbar`, `FilterBar`, `ProductList`, `ProductCard`, `DetailModal`, `Cart`, dan `CartItem`.
+- `src/types/product.ts`: Definisi tipe data produk dan item keranjang.
+- `src/App.css`: *Styling* utama, *design tokens*, dan tata letak responsif.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Menjalankan Proyek Secara Lokal
+1. Instal dependensi:
+   ```bash
+   npm install
