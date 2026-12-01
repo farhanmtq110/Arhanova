@@ -1,47 +1,83 @@
-import type { CartItemType } from '../types/product';
-import { formatRupiah } from '../data/products';
+import type { Product } from '../types/product';
 
-interface CartItemProps {
-  item: CartItemType;
-  onUpdateQuantity: (keyId: string, delta: number) => void;
-  onRemoveItem: (keyId: string) => void;
+export interface CartItemData {
+  key: string;
+  product: Product;
+  selectedColor: string;
+  selectedSize: string;
+  quantity: number;
 }
 
-export function CartItem({
-  item,
-  onUpdateQuantity,
-  onRemoveItem,
-}: CartItemProps) {
-  const { product, selectedColor, selectedSize, quantity } = item;
-  const lineKey = `${product.id}-${selectedColor}-${selectedSize}`;
+interface CartItemProps {
+  item: CartItemData;
+  onUpdateQty: (key: string, delta: number) => void;
+  onRemove: (key: string) => void;
+}
+
+const formatRupiah = (amount: number) =>
+  new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  }).format(amount);
+
+export function CartItem({ item, onUpdateQty, onRemove }: CartItemProps) {
+  const { product, selectedColor, selectedSize, quantity, key } = item;
+
+  const matchedVariant = product.variants?.find(
+    (v: { name: string; image?: string; colorHex?: string }) =>
+      v.name === selectedColor
+  );
+  const displayImage = matchedVariant?.image || product.image;
+  const displayColorHex =
+    matchedVariant?.colorHex ||
+    (selectedColor.startsWith('#') ? selectedColor : undefined);
 
   return (
     <div className="cart-item">
       <div
         className="cart-item-icon"
-        style={{ background: product.surfaceTint }}
+        style={{ backgroundColor: product.accentBg }}
       >
-        {product.emoji}
+        {displayImage ? (
+          <img
+            src={displayImage}
+            alt={product.name}
+            className="cart-item-img"
+          />
+        ) : (
+          <span>{product.emoji}</span>
+        )}
       </div>
 
       <div className="cart-item-info">
         <h4>{product.name}</h4>
         <div className="cart-variant-meta">
-          <span>Size: {selectedSize}</span>
-          <span>•</span>
-          <span
-            className="mini-swatch"
-            style={{ backgroundColor: selectedColor }}
-          />
+          {displayColorHex && (
+            <span
+              className="mini-swatch"
+              style={{ backgroundColor: displayColorHex }}
+            />
+          )}
+          <span>
+            {selectedColor} • {selectedSize}
+          </span>
         </div>
-        <p>{formatRupiah(product.price)}</p>
+        <p>{formatRupiah(product.price * quantity)}</p>
 
         <div className="qty-controls">
-          <button onClick={() => onUpdateQuantity(lineKey, -1)}>-</button>
+          <button
+            type="button"
+            onClick={() => onUpdateQty(key, -1)}
+            aria-label="Kurangi jumlah"
+          >
+            −
+          </button>
           <span>{quantity}</span>
           <button
-            disabled={quantity >= product.stock}
-            onClick={() => onUpdateQuantity(lineKey, 1)}
+            type="button"
+            onClick={() => onUpdateQty(key, 1)}
+            aria-label="Tambah jumlah"
           >
             +
           </button>
@@ -49,9 +85,10 @@ export function CartItem({
       </div>
 
       <button
+        type="button"
         className="remove-item-btn"
-        onClick={() => onRemoveItem(lineKey)}
-        title="Hapus item"
+        onClick={() => onRemove(key)}
+        aria-label="Hapus item"
       >
         ✕
       </button>
