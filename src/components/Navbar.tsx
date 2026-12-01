@@ -26,9 +26,23 @@ export function Navbar({
   return (
     <header className="navbar">
       <div className="navbar-left">
-        <button type="button" className="brand-logo" onClick={onGoHome}>
-          Arhanova
-        </button>
+        <div className="navbar-brand-group">
+          <button type="button" className="brand-logo" onClick={onGoHome}>
+            Arhanova
+          </button>
+
+          {onBackToCover && (
+            <button
+              type="button"
+              className="back-cover-icon-btn"
+              onClick={onBackToCover}
+              title="Kembali ke Halaman Pembuka"
+              aria-label="Kembali ke Halaman Pembuka"
+            >
+              ←
+            </button>
+          )}
+        </div>
 
         <nav className="nav-links" aria-label="Kategori Utama">
           {NAV_ITEMS.map((item) => (
@@ -48,17 +62,6 @@ export function Navbar({
       </div>
 
       <div className="navbar-actions">
-        {onBackToCover && (
-          <button
-            type="button"
-            className="icon-action"
-            onClick={onBackToCover}
-            title="Halaman Pembuka"
-          >
-            <span>Pembuka</span>
-          </button>
-        )}
-
         <button
           type="button"
           className={`icon-action ${showOnlyFavorites ? 'active' : ''}`}

@@ -14,25 +14,25 @@ const LIFESTYLE_PILLARS = [
     category: 'Parfum',
     title: 'SCENT & AURA',
     desc: 'Aroma berkarakter untuk menemani hari.',
-    emoji: '🧴',
+    image: '/fotoparfum.jpeg',
   },
   {
     category: 'Baju',
     title: 'DAILY TOPS',
     desc: 'Kaos boxy dan overshirt berbahan nyaman.',
-    emoji: '👕',
+    image: '/fotobaju.jpeg',
   },
   {
     category: 'Celana',
     title: 'TAILORED & DENIM',
     desc: 'Potongan rapi untuk gerak lebih bebas.',
-    emoji: '👖',
+    image: '/fotocelana.jpeg',
   },
   {
     category: 'Sepatu',
     title: 'URBAN FOOTWEAR',
     desc: 'Sneakers & loafers untuk langkah harian.',
-    emoji: '👟',
+    image: '/fotosepatu.jpeg',
   },
 ];
 
@@ -170,47 +170,14 @@ export function App() {
 
       <main className="page-container">
         <section className="hero-banner">
-          <div className="hero-copy">
-            <span className="hero-kicker">ARHANOVA • LIFESTYLE COLLECTION</span>
-            <h1>GAYA &amp; AROMA UNTUK RITME HARIAN ANDA</h1>
-            <p>
-              Kurasi parfum berkarakter, baju, celana, dan sepatu pilihan dengan
-              nuansa tenang dan modern.
-            </p>
-            <div className="hero-cta-group">
-              <button className="btn-olive" onClick={scrollToCatalog}>
-                Lihat Koleksi
-              </button>
-              <button
-                className="btn-starset"
-                onClick={() => {
-                  setSelectedCategory('Parfum');
-                  scrollToCatalog();
-                }}
-              >
-                Eksplor Parfum
-              </button>
-            </div>
-          </div>
-
-          <div className="hero-visual-panel">
-            <div className="hero-showcase-card">
-              <span className="hero-showcase-emoji">👟</span>
-              <div>
-                <strong>Arhanova Daily Edit</strong>
-                <p>Parfum • Baju • Celana • Sepatu</p>
-              </div>
-            </div>
-
-            <div className="hero-mini-cards">
-              <div className="mini-perk">
-                <strong>4 Kategori</strong>
-                <span>Parfum, Baju, Celana, Sepatu</span>
-              </div>
-              <div className="mini-perk">
-                <strong>Kurasi Rapi</strong>
-                <span>Detail ukuran &amp; aroma</span>
-              </div>
+          <div className="hero-content-layer">
+            <div className="hero-copy">
+              <span className="hero-kicker">ARHANOVA • LIFESTYLE COLLECTION</span>
+              <h1>GAYA &amp; AROMA UNTUK RITME HARIAN ANDA</h1>
+              <p>
+                Kurasi parfum berkarakter, baju harian, celana, dan sepatu
+                pilihan dengan nuansa tenang dan modern.
+              </p>
             </div>
           </div>
         </section>
@@ -227,8 +194,12 @@ export function App() {
                 scrollToCatalog();
               }}
             >
-              <span className="pillar-emoji">{pillar.emoji}</span>
-              <div>
+              <div
+                className="pillar-photo"
+                style={{ backgroundImage: `url('${pillar.image}')` }}
+                aria-hidden="true"
+              />
+              <div className="pillar-text">
                 <h4>{pillar.title}</h4>
                 <p>{pillar.desc}</p>
               </div>

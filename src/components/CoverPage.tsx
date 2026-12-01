@@ -12,31 +12,22 @@ export function CoverPage({ onEnter }: CoverPageProps) {
         <header className="cover-topbar">
           <div className="cover-brand">
             <span>Arhanova</span>
-            <small>LIFESTYLE &amp; SCENT</small>
           </div>
-
-          <button type="button" className="cover-pill-btn" onClick={onEnter}>
-            Masuk Katalog →
-          </button>
         </header>
 
         <div className="cover-main">
           <div className="cover-left">
             <div className="cover-eyebrow">
               <span className="eyebrow-line" />
-              <span>KURASI GAYA HIDUP &amp; AROMA</span>
+              <span>LIFESTYLE &amp; SCENT</span>
             </div>
 
-            <h1 className="cover-headline">
-              Ruang &amp; Gaya
-              <br />
-              yang Terasa Pas
-            </h1>
+            <h1 className="cover-headline">Arhanova</h1>
 
             <p className="cover-subtext">
-              Arhanova menghadirkan parfum berkarakter, baju harian, celana, dan
-              sepatu pilihan dengan nuansa tenang, rapi, dan fungsional untuk
-              aktivitas sehari-hari.
+              Ruang dan gaya yang terasa pas. Menghadirkan parfum berkarakter,
+              baju harian, celana, dan sepatu pilihan dengan nuansa tenang,
+              rapi, dan fungsional untuk aktivitas sehari-hari.
             </p>
 
             <div className="cover-actions">
