@@ -1,6 +1,4 @@
 import type { Product } from '../types/product';
-import { formatRupiah } from '../data/products';
-import { Badge } from './Badge';
 
 interface ProductCardProps {
   product: Product;
@@ -10,6 +8,13 @@ interface ProductCardProps {
   onSelectProduct: (product: Product) => void;
 }
 
+const formatRupiah = (amount: number) =>
+  new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  }).format(amount);
+
 export function ProductCard({
   product,
   isFavorite,
@@ -18,39 +23,59 @@ export function ProductCard({
   onSelectProduct,
 }: ProductCardProps) {
   const isOutOfStock = product.stock === 0;
-  const hasDiscount = Boolean(product.originalPrice);
+  const defaultVariant = product.variants?.[0];
+  const defaultColor = defaultVariant ? defaultVariant.name : product.colors[0];
+  const defaultSize = product.sizes[0];
+  const displayImage = defaultVariant?.image || product.image;
 
   return (
     <article className={`product-card ${isOutOfStock ? 'out-of-stock' : ''}`}>
       <div
         className="product-thumb"
-        style={{ background: product.surfaceTint }}
+        style={{ backgroundColor: product.accentBg }}
         onClick={() => onSelectProduct(product)}
       >
+        {displayImage ? (
+          <img
+            src={displayImage}
+            alt={product.name}
+            className="product-card-img"
+            loading="lazy"
+          />
+        ) : (
+          <span className="product-emoji" role="img" aria-label={product.name}>
+            {product.emoji}
+          </span>
+        )}
+
         <div className="badge-group">
-          {isOutOfStock && <Badge text="Stok Habis" variant="out-of-stock" />}
-          {!isOutOfStock && product.isNew && <Badge text="Baru" variant="new" />}
-          {!isOutOfStock && hasDiscount && <Badge text="Diskon" variant="discount" />}
+          {product.isNew && <span className="badge badge-new">Baru</span>}
+          {product.originalPrice && (
+            <span className="badge badge-discount">Diskon</span>
+          )}
+          {isOutOfStock && (
+            <span className="badge badge-out-of-stock">Stok Habis</span>
+          )}
         </div>
 
         <button
+          type="button"
           className={`fav-btn ${isFavorite ? 'is-fav' : ''}`}
           onClick={(e) => {
             e.stopPropagation();
             onToggleFavorite(product.id);
           }}
-          title="Tandai Favorit"
+          aria-label="Simpan ke favorit"
+          title={isFavorite ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}
         >
           {isFavorite ? '♥' : '♡'}
         </button>
-
-        <span className="product-emoji">{product.emoji}</span>
       </div>
 
       <div className="product-body">
         <div className="product-meta">
-          <Badge text={product.category} variant="category" />
-          <span className="stock-info">Stok: {product.stock}</span>
+          <span className="badge badge-category">{product.category}</span>
+          <span className="stock-text">Stok: {product.stock}</span>
         </div>
 
         <h3 className="product-title" onClick={() => onSelectProduct(product)}>
@@ -58,13 +83,28 @@ export function ProductCard({
         </h3>
 
         <div className="swatch-row">
-          {product.colors.map((hex) => (
-            <span
-              key={hex}
-              className="color-dot"
-              style={{ backgroundColor: hex }}
-            />
-          ))}
+          {product.variants
+            ? product.variants.map((variant) => (
+                <span
+                  key={variant.name}
+                  className="variant-pill-mini"
+                  title={variant.name}
+                >
+                  <span
+                    className="color-dot"
+                    style={{ backgroundColor: variant.colorHex }}
+                  />
+                  {variant.name}
+                </span>
+              ))
+            : product.colors.map((hex) => (
+                <span
+                  key={hex}
+                  className="color-dot"
+                  style={{ backgroundColor: hex }}
+                  title={hex}
+                />
+              ))}
         </div>
 
         <div className="price-group">
@@ -78,17 +118,17 @@ export function ProductCard({
 
         <div className="card-actions">
           <button
+            type="button"
             className="btn-detail"
             onClick={() => onSelectProduct(product)}
           >
             Lihat Detail
           </button>
           <button
+            type="button"
             className="btn-cart"
             disabled={isOutOfStock}
-            onClick={() =>
-              onAddToCart(product, product.colors[0], product.sizes[0])
-            }
+            onClick={() => onAddToCart(product, defaultColor, defaultSize)}
           >
             {isOutOfStock ? 'Habis' : '+ Keranjang'}
           </button>
